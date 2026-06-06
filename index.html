@@ -6,6 +6,41 @@
   </head>
   <body>
     <h1>Job Matcher</h1>
-    <p>Let's find you the right job.</p>
+    <h2>Tell us about yourself</h2>
+
+    <form>
+      <label>Your name
+        <input type="text" name="name" placeholder="e.g. Artem" />
+      </label>
+
+      <label>Your suburb
+        <input type="text" name="location" placeholder="e.g. Melbourne, VIC" />
+      </label>
+
+      <label>Your industry
+        <input type="text" name="industry" placeholder="e.g. Retail, Data, Finance" />
+      </label>
+
+      <label>Days you can't work
+        <input type="text" name="constraints" placeholder="e.g. Wednesday" />
+      </label>
+
+      <button type="submit">Find my matches</button>
+    </form>
+    <script>
+      document.querySelector('form').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const profile = {
+          name: document.querySelector('[name="name"]').value,
+          location: document.querySelector('[name="location"]').value,
+          industry: document.querySelector('[name="industry"]').value,
+          constraints: document.querySelector('[name="constraints"]').value,
+        };
+
+        console.log('User profile:', profile);
+        alert('Profile saved! Check the console for details.');
+      });
+    </script>
   </body>
 </html>
